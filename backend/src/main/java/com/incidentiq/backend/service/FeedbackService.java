@@ -1,6 +1,7 @@
 package com.incidentiq.backend.service;
 
 import com.incidentiq.backend.dto.FeedbackRequest;
+import com.incidentiq.backend.dto.FeedbackSummary;
 import com.incidentiq.backend.exception.SuggestionNotFoundException;
 import com.incidentiq.backend.repository.FeedbackRepository;
 import com.incidentiq.backend.repository.SuggestionRepository;
@@ -22,5 +23,8 @@ public class FeedbackService {
         }
         String comment=(request.comment() == null || request.comment().isBlank())?null : request.comment().trim();
         feedbackRepository.upsert(tenantId,suggestionId,userId,request.rating().name(),comment);
+    }
+    public FeedbackSummary summary(UUID tenantId){
+        return feedbackRepository.summary(tenantId);
     }
 }
