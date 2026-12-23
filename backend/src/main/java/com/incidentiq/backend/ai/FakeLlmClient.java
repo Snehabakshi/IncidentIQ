@@ -1,11 +1,13 @@
 package com.incidentiq.backend.ai;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(name="llm.provider", havingValue = "fake",matchIfMissing = true)
 public class FakeLlmClient implements LlmClient{
     @Override
     public String complete(String prompt){
