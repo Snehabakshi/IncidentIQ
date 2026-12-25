@@ -76,5 +76,13 @@ public class GlobalExceptionHandler {
         problem.setTitle("Suggestion Not Found");
         return problem;
     }
+    @ExceptionHandler(LlmUnavailableException.class)
+    public ProblemDetail handleLlmUnavailable(LlmUnavailableException ex){
+        ProblemDetail problem=ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "The AI suggestion service is temporarily unavailable. Please try again later.");
+        problem.setTitle("AI Service Unavailable");
+        return problem;
+    }
 
 }
